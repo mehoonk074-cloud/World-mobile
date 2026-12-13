@@ -4,9 +4,13 @@
 @layer base {
   body {
     font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
-    background-color: #f8fafc;
-    color: #0f172a;
+    background-color: #f7f5f0;
+    color: #161922;
     -webkit-font-smoothing: antialiased;
+  }
+
+  .font-display {
+    font-family: var(--font-display), Georgia, serif;
   }
 
   .font-mono,
@@ -14,4 +18,32 @@
     font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
     font-variant-numeric: tabular-nums;
   }
+}
+
+.curtain-velvet-left {
+  background-color: #0b1120;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 28px,
+      rgba(0, 0, 0, 0.34) 56px,
+      rgba(12, 20, 38, 0.16) 84px
+    ),
+    radial-gradient(circle at 85% 50%, rgba(201, 162, 77, 0.14), transparent 55%),
+    linear-gradient(180deg, #070b14 0%, #0f172a 50%, #070b14 100%);
+}
+
+.curtain-velvet-right {
+  background-color: #0b1120;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(12, 20, 38, 0.16) 0px,
+      rgba(0, 0, 0, 0.34) 28px,
+      rgba(255, 255, 255, 0.025) 56px,
+      rgba(255, 255, 255, 0.025) 84px
+    ),
+    radial-gradient(circle at 15% 50%, rgba(201, 162, 77, 0.14), transparent 55%),
+    linear-gradient(180deg, #070b14 0%, #0f172a 50%, #070b14 100%);
 }

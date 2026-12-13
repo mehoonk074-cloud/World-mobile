@@ -1,6 +1,13 @@
 import type { Metadata } from 'next';
-import { Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
+import { Cormorant_Garamond, Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
+
+const cormorant = Cormorant_Garamond({
+  subsets: ['latin'],
+  weight: ['600', '700'],
+  variable: '--font-display',
+  display: 'swap',
+});
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -18,22 +25,28 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: 'World Mobile Exchange — Stock & P/L Ledger',
-  description: 'Multi-partner mobile inventory, sales ledger, expense tracker, and profit/loss workspace for Bilal, Usama, and Rana.',
+  description:
+    'Multi-partner mobile inventory, sales ledger, expense tracker, and profit/loss workspace for Bilal, Usama, and Rana.',
   openGraph: {
     title: 'World Mobile Exchange — Stock & P/L Ledger',
-    description: 'Multi-partner mobile inventory, sales ledger, expense tracker, and profit/loss workspace.',
+    description:
+      'Multi-partner mobile inventory, sales ledger, expense tracker, and profit/loss workspace.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'World Mobile Exchange — Stock & P/L Ledger',
-    description: 'Multi-partner mobile inventory, sales ledger, expense tracker, and profit/loss workspace.',
+    description:
+      'Multi-partner mobile inventory, sales ledger, expense tracker, and profit/loss workspace.',
   },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${plusJakarta.variable} ${jetbrainsMono.variable}`}>
+    <html
+      lang="en"
+      className={`${cormorant.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
+    >
       <body suppressHydrationWarning>{children}</body>
     </html>
   );

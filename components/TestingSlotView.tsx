@@ -79,39 +79,39 @@ export function TestingSlotView() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white p-5">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#E4DFD5] bg-white p-5">
         <div>
-          <h2 className="text-base font-bold text-slate-900">P/L Math Verification Sandbox</h2>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <h2 className="font-display text-lg font-bold text-[#161922]">P/L Math Verification Sandbox</h2>
+          <p className="text-xs text-[#6E6A61] mt-0.5">
             Isolated testing slot — verify Decimal.js integer PKR formulas without touching live shop stock.
           </p>
         </div>
         <div className="flex items-center gap-2">
           <button
             onClick={() => setStatus((s) => (s === "ONGOING" ? "CLOSED" : "ONGOING"))}
-            className="rounded-lg border border-slate-300 px-3.5 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50"
+            className="rounded-lg border border-[#D8D2C7] px-3.5 py-2 text-xs font-semibold text-[#3F3D38] hover:bg-[#FAF8F4]"
           >
             Batch Mode: {status}
           </button>
           <button
             onClick={resetSandbox}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-slate-800"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#0B1120] border border-[#C9A24D]/45 px-3.5 py-2 text-xs font-semibold text-[#F5E7C4] hover:bg-[#141E36]"
           >
-            <RotateCcw className="w-3.5 h-3.5" /> Reset Sandbox
+            <RotateCcw className="w-3.5 h-3.5 text-[#E5C675]" /> Reset Sandbox
           </button>
         </div>
       </div>
 
       {/* Controls */}
       <div className="grid gap-6 md:grid-cols-2">
-        <form onSubmit={addTestPhone} className="rounded-xl border border-slate-200 bg-white p-5 space-y-3">
-          <h3 className="text-sm font-bold text-slate-900">1. Add Simulated Stock</h3>
+        <form onSubmit={addTestPhone} className="rounded-xl border border-[#E4DFD5] bg-white p-5 space-y-3">
+          <h3 className="font-display text-base font-bold text-[#161922]">1. Add Simulated Stock</h3>
           <div className="grid grid-cols-2 gap-2.5">
             <input
               type="text"
               value={modelInput}
               onChange={(e) => setModelInput(e.target.value)}
-              className="rounded-lg border border-slate-300 px-3 py-2 text-xs"
+              className="rounded-lg border border-[#D8D2C7] px-3 py-2 text-xs focus:border-[#0B1120] focus:outline-none"
               placeholder="Model name"
             />
             <input
@@ -119,45 +119,45 @@ export function TestingSlotView() {
               min={1}
               value={buyInput}
               onChange={(e) => setBuyInput(e.target.value)}
-              className="rounded-lg border border-slate-300 px-3 py-2 text-xs font-mono"
+              className="rounded-lg border border-[#D8D2C7] px-3 py-2 text-xs font-mono focus:border-[#0B1120] focus:outline-none"
               placeholder="Buying Price"
             />
           </div>
           <button
             type="submit"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#0B1120] px-4 py-2 text-xs font-semibold text-[#F5E7C4]"
           >
-            <Plus className="w-3.5 h-3.5" /> Add Unit
+            <Plus className="w-3.5 h-3.5 text-[#E5C675]" /> Add Unit
           </button>
         </form>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-3">
-          <h3 className="text-sm font-bold text-slate-900">2. Sale Simulation Parameters</h3>
+        <div className="rounded-xl border border-[#E4DFD5] bg-white p-5 space-y-3">
+          <h3 className="font-display text-base font-bold text-[#161922]">2. Sale Simulation Parameters</h3>
           <div className="grid grid-cols-3 gap-2.5">
             <div>
-              <label className="block text-[11px] text-slate-500 mb-1">Agreed Price</label>
+              <label className="block text-[11px] text-[#6E6A61] mb-1">Agreed Price</label>
               <input
                 type="number"
                 value={sellInput}
                 onChange={(e) => setSellInput(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs font-mono"
+                className="w-full rounded-lg border border-[#D8D2C7] px-2.5 py-2 text-xs font-mono"
               />
             </div>
             <div>
-              <label className="block text-[11px] text-slate-500 mb-1">Paid Now</label>
+              <label className="block text-[11px] text-[#6E6A61] mb-1">Paid Now</label>
               <input
                 type="number"
                 value={paidInput}
                 onChange={(e) => setPaidInput(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs font-mono"
+                className="w-full rounded-lg border border-[#D8D2C7] px-2.5 py-2 text-xs font-mono"
               />
             </div>
             <div>
-              <label className="block text-[11px] text-slate-500 mb-1">Partner</label>
+              <label className="block text-[11px] text-[#6E6A61] mb-1">Partner</label>
               <select
                 value={partner}
                 onChange={(e) => setPartner(e.target.value as Partner)}
-                className="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs"
+                className="w-full rounded-lg border border-[#D8D2C7] px-2.5 py-2 text-xs"
               >
                 <option value="BILAL">BILAL</option>
                 <option value="USAMA">USAMA</option>
@@ -170,56 +170,56 @@ export function TestingSlotView() {
 
       {/* Formula Proof Breakdown */}
       <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <div className="text-xs text-slate-500">Total Purchased</div>
-          <div className="mt-1 text-lg font-bold font-mono tabular-nums">
+        <div className="rounded-xl border border-[#E4DFD5] bg-white p-4">
+          <div className="text-xs text-[#6E6A61]">Total Purchased</div>
+          <div className="mt-1 text-lg font-bold font-mono tabular-nums text-[#161922]">
             Rs {summary.totalPurchased.toLocaleString()}
           </div>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <div className="text-xs text-slate-500">Total Sold Agreed</div>
-          <div className="mt-1 text-lg font-bold font-mono tabular-nums">
+        <div className="rounded-xl border border-[#E4DFD5] bg-white p-4">
+          <div className="text-xs text-[#6E6A61]">Total Sold Agreed</div>
+          <div className="mt-1 text-lg font-bold font-mono tabular-nums text-[#161922]">
             Rs {summary.totalSoldAgreed.toLocaleString()}
           </div>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <div className="text-xs text-slate-500">Cash-Flow P/L (1-B)</div>
-          <div className={`mt-1 text-lg font-bold font-mono tabular-nums ${summary.cashFlowProfitLoss >= 0 ? "text-emerald-700" : "text-red-700"}`}>
+        <div className="rounded-xl border border-[#E4DFD5] bg-white p-4">
+          <div className="text-xs text-[#6E6A61]">Cash-Flow P/L (1-B)</div>
+          <div className={`mt-1 text-lg font-bold font-mono tabular-nums ${summary.cashFlowProfitLoss >= 0 ? "text-[#0D7A5F]" : "text-[#B91C1C]"}`}>
             Rs {summary.cashFlowProfitLoss.toLocaleString()}
           </div>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <div className="text-xs text-slate-500">Realized Profit</div>
-          <div className="mt-1 text-lg font-bold font-mono tabular-nums text-emerald-700">
+        <div className="rounded-xl border border-[#E4DFD5] bg-white p-4">
+          <div className="text-xs text-[#6E6A61]">Realized Profit</div>
+          <div className="mt-1 text-lg font-bold font-mono tabular-nums text-[#0D7A5F]">
             Rs {summary.realizedProfit.toLocaleString()}
           </div>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <div className="text-xs text-slate-500">{status === "ONGOING" ? "Ongoing Margin %" : "Closed Final %"}</div>
-          <div className="mt-1 text-lg font-bold font-mono tabular-nums text-slate-900">
+        <div className="rounded-xl border border-[#E4DFD5] bg-white p-4">
+          <div className="text-xs text-[#6E6A61]">{status === "ONGOING" ? "Ongoing Margin %" : "Closed Final %"}</div>
+          <div className="mt-1 text-lg font-bold font-mono tabular-nums text-[#161922]">
             {summary.profitLossPercent}%
           </div>
         </div>
       </div>
 
-      <div className="rounded-xl border border-slate-200 bg-white overflow-hidden">
-        <div className="border-b border-slate-200 px-5 py-3 text-sm font-bold text-slate-900">
+      <div className="rounded-xl border border-[#E4DFD5] bg-white overflow-hidden">
+        <div className="border-b border-[#E4DFD5] px-5 py-3 font-display text-base font-bold text-[#161922]">
           Simulated Units
         </div>
-        <div className="divide-y divide-slate-100">
+        <div className="divide-y divide-[#F0ECE4]">
           {items.map((item) => (
             <div key={item.id} className="flex items-center justify-between px-5 py-3 text-xs">
               <div>
-                <span className="font-semibold text-slate-900">{item.modelName}</span>
-                <span className="ml-3 font-mono text-slate-600">
+                <span className="font-semibold text-[#161922]">{item.modelName}</span>
+                <span className="ml-3 font-mono text-[#57534E]">
                   Buy: Rs {item.buyingPrice.toLocaleString()}
                 </span>
-                <span className="ml-3 text-slate-500">· {item.status}</span>
+                <span className="ml-3 text-[#6E6A61]">· {item.status}</span>
               </div>
               {item.status === "AVAILABLE" && (
                 <button
                   onClick={() => simulateSale(item.id)}
-                  className="rounded-lg bg-slate-900 px-3 py-1.5 font-semibold text-white hover:bg-slate-800"
+                  className="rounded-lg bg-[#0B1120] px-3 py-1.5 font-semibold text-[#F5E7C4] hover:bg-[#141E36]"
                 >
                   Simulate Sale
                 </button>

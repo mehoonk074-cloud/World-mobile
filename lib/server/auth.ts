@@ -2,14 +2,19 @@ import crypto from "node:crypto";
 import { NextRequest } from "next/server";
 import { Partner } from "@/lib/finance";
 
-const FALLBACK_SIGNING_KEY = crypto.randomBytes(32);
+const globalForAuth = globalThis as typeof globalThis & {
+  __wmeFallbackSigningKey?: Buffer;
+};
 
 function getSigningKey(): Buffer {
   const envKey = process.env.SESSION_SECRET;
   if (envKey && envKey.length >= 16) {
     return Buffer.from(envKey, "utf8");
   }
-  return FALLBACK_SIGNING_KEY;
+  if (!globalForAuth.__wmeFallbackSigningKey) {
+    globalForAuth.__wmeFallbackSigningKey = crypto.randomBytes(32);
+  }
+  return globalForAuth.__wmeFallbackSigningKey;
 }
 
 export function hashPasscode(passcode: string): string {

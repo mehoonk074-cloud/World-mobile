@@ -112,22 +112,22 @@ export function MissingPriceModal({ items, onFixItem, onDeleteItem }: Props) {
       </div>
 
       {activeItem && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4">
           <form
             onSubmit={handleSave}
-            className="w-full max-w-md space-y-4 rounded-xl bg-white p-6 border border-slate-200 shadow-xl"
+            className="w-full max-w-md space-y-4 rounded-xl bg-white p-6 border border-[#E4DFD5] shadow-xl"
           >
             <div>
-              <h3 className="text-base font-bold text-red-700">
+              <h3 className="font-display text-lg font-bold text-[#B91C1C]">
                 Complete Stock Details
               </h3>
-              <p className="text-xs text-slate-500 mt-1">
+              <p className="text-xs text-[#6E6A61] mt-1">
                 Verify the model name and purchase price for this entry, or delete it if it was an empty sheet row.
               </p>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-[#3F3D38] mb-1">
                 Mobile Model Name
               </label>
               <input
@@ -135,13 +135,13 @@ export function MissingPriceModal({ items, onFixItem, onDeleteItem }: Props) {
                 value={modelInput}
                 onChange={(e) => setModelInput(e.target.value)}
                 placeholder="e.g. SAMSUNG A54 5G"
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-slate-900 focus:outline-none"
+                className="w-full rounded-lg border border-[#D8D2C7] px-3 py-2 text-sm focus:border-[#0B1120] focus:outline-none"
                 required
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-[#3F3D38] mb-1">
                 Purchase Price (PKR)
               </label>
               <input
@@ -150,17 +150,17 @@ export function MissingPriceModal({ items, onFixItem, onDeleteItem }: Props) {
                 value={priceInput}
                 onChange={(e) => setPriceInput(e.target.value)}
                 placeholder="e.g. 17000"
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono tabular-nums focus:border-slate-900 focus:outline-none"
+                className="w-full rounded-lg border border-[#D8D2C7] px-3 py-2 text-sm font-mono tabular-nums focus:border-[#0B1120] focus:outline-none"
                 required
                 autoFocus
               />
             </div>
 
-            <div className="flex items-center justify-between pt-2 border-t border-slate-100">
+            <div className="flex items-center justify-between pt-2 border-t border-[#EFEBE3]">
               <button
                 type="button"
                 onClick={() => handleDelete(activeItem.id)}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-red-200 px-3 py-2 text-xs font-semibold text-red-700 hover:bg-red-50"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-red-200 px-3 py-2 text-xs font-semibold text-[#B91C1C] hover:bg-red-50"
               >
                 <Trash2 className="w-3.5 h-3.5" /> Delete Row
               </button>
@@ -168,14 +168,14 @@ export function MissingPriceModal({ items, onFixItem, onDeleteItem }: Props) {
                 <button
                   type="button"
                   onClick={() => setActiveItem(null)}
-                  className="rounded-lg border border-slate-300 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                  className="rounded-lg border border-[#D8D2C7] px-3.5 py-2 text-xs font-semibold text-[#3F3D38] hover:bg-[#FAF8F4]"
                 >
                   Remind Me Later
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800 disabled:opacity-50"
+                  className="rounded-lg bg-[#0B1120] px-4 py-2 text-xs font-semibold text-[#F5E7C4] hover:bg-[#141E36] disabled:opacity-50"
                 >
                   {saving ? "Saving..." : "Save & Next"}
                 </button>

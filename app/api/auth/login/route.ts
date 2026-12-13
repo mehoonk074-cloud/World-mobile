@@ -30,7 +30,9 @@ export async function POST(req: NextRequest) {
     if (envActive) {
       ok = verifyEnvPasscode(passcode);
     } else if (store.passcodeHash) {
-      ok = verifyPasscode(passcode, store.passcodeHash);
+      ok =
+        verifyPasscode(passcode, store.passcodeHash) ||
+        verifyPasscode(passcode.trim(), store.passcodeHash);
     } else {
       return NextResponse.json(
         { error: "Shop passcode not set up yet. Complete first-run setup." },

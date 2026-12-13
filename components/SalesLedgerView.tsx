@@ -72,38 +72,38 @@ export function SalesLedgerView({
   }
 
   return (
-    <section className="rounded-xl border border-slate-200 bg-white overflow-hidden">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 px-5 py-4">
+    <section className="rounded-xl border border-[#E4DFD5] bg-white overflow-hidden">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E4DFD5] px-5 py-4">
         <div>
-          <h2 className="text-base font-bold text-slate-900">
+          <h2 className="font-display text-lg font-bold text-[#161922]">
             Saved Sales Records ({filtered.length})
           </h2>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-[#6E6A61] mt-0.5">
             Every saved sale across Bilal, Usama, and Rana — collect balances, edit prices, or delete to restore phone to stock.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
           <div className="relative">
-            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5" />
+            <Search className="w-3.5 h-3.5 text-[#8A857C] absolute left-3 top-2.5" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search model or buyer..."
-              className="rounded-lg border border-slate-300 pl-8 pr-3 py-1.5 text-xs focus:border-slate-900 focus:outline-none"
+              className="rounded-lg border border-[#D8D2C7] pl-8 pr-3 py-1.5 text-xs focus:border-[#0B1120] focus:outline-none"
             />
           </div>
 
-          <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg">
+          <div className="flex items-center gap-1 p-1 bg-[#F3EFE7] rounded-lg">
             {(["ALL", "BILAL", "USAMA", "RANA", "PARTIAL"] as FilterTab[]).map((tab) => (
               <button
                 key={tab}
                 onClick={() => setFilter(tab)}
                 className={`px-2.5 py-1 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
                   filter === tab
-                    ? "bg-white text-slate-900 shadow-sm"
-                    : "text-slate-600 hover:text-slate-900"
+                    ? "bg-[#0B1120] text-[#F5E7C4] shadow-sm"
+                    : "text-[#57534E] hover:text-[#161922]"
                 }`}
               >
                 {tab === "ALL" ? "All" : tab === "PARTIAL" ? "Partial Only" : tab}
@@ -114,13 +114,13 @@ export function SalesLedgerView({
       </div>
 
       {rows.length === 0 ? (
-        <div className="p-8 text-center text-sm text-slate-500">
+        <div className="p-8 text-center text-sm text-[#6E6A61]">
           No saved sale records match this filter.
         </div>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-semibold">
+            <thead className="bg-[#FAF8F4] border-b border-[#E4DFD5] text-[#57534E] font-semibold">
               <tr>
                 <th className="py-2.5 px-4">Model &amp; Buyer Note</th>
                 <th className="py-2.5 px-3">Sold By</th>
@@ -133,40 +133,40 @@ export function SalesLedgerView({
                 <th className="py-2.5 px-4 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-[#F0ECE4]">
               {rows.map((s) => {
                 const item = itemMap.get(s.itemId);
                 const buy = item?.buyingPrice ?? 0;
                 const profit = s.agreedPrice - buy;
                 const remaining = s.agreedPrice - s.totalPaid;
                 return (
-                  <tr key={s.id} className="hover:bg-slate-50/70">
+                  <tr key={s.id} className="hover:bg-[#FAF8F4]">
                     <td className="py-2.5 px-4">
-                      <div className="font-semibold text-slate-900">
+                      <div className="font-semibold text-[#161922]">
                         {item?.modelName ?? "Deleted Unit"}
                       </div>
-                      <div className="text-[11px] text-slate-500 mt-0.5">
+                      <div className="text-[11px] text-[#6E6A61] mt-0.5">
                         {s.customerNote || "Walk-in customer"} · {new Date(s.soldAt).toLocaleDateString()}
                       </div>
                     </td>
-                    <td className="py-2.5 px-3 font-semibold text-slate-800">{s.soldBy}</td>
-                    <td className="py-2.5 px-3 text-right font-mono tabular-nums text-slate-600">
+                    <td className="py-2.5 px-3 font-semibold text-[#161922]">{s.soldBy}</td>
+                    <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#57534E]">
                       Rs {buy.toLocaleString()}
                     </td>
-                    <td className="py-2.5 px-3 text-right font-mono tabular-nums font-semibold text-slate-900">
+                    <td className="py-2.5 px-3 text-right font-mono tabular-nums font-semibold text-[#161922]">
                       Rs {s.agreedPrice.toLocaleString()}
                     </td>
-                    <td className="py-2.5 px-3 text-right font-mono tabular-nums text-emerald-700">
+                    <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#0D7A5F]">
                       Rs {s.totalPaid.toLocaleString()}
                     </td>
-                    <td className={`py-2.5 px-3 text-right font-mono tabular-nums font-semibold ${remaining > 0 ? "text-amber-700" : "text-slate-400"}`}>
+                    <td className={`py-2.5 px-3 text-right font-mono tabular-nums font-semibold ${remaining > 0 ? "text-[#B45309]" : "text-[#8A857C]"}`}>
                       Rs {remaining.toLocaleString()}
                     </td>
-                    <td className={`py-2.5 px-3 text-right font-mono tabular-nums font-semibold ${profit >= 0 ? "text-emerald-700" : "text-red-600"}`}>
+                    <td className={`py-2.5 px-3 text-right font-mono tabular-nums font-semibold ${profit >= 0 ? "text-[#0D7A5F]" : "text-[#B91C1C]"}`}>
                       {profit >= 0 ? "+" : ""}Rs {profit.toLocaleString()}
                     </td>
                     <td className="py-2.5 px-3">
-                      <span className={`font-semibold ${s.isFullyPaid ? "text-emerald-700" : "text-amber-700"}`}>
+                      <span className={`font-semibold ${s.isFullyPaid ? "text-[#0D7A5F]" : "text-[#B45309]"}`}>
                         {s.isFullyPaid ? "Fully Paid" : "Partial Paid"}
                       </span>
                     </td>
@@ -178,20 +178,20 @@ export function SalesLedgerView({
                             setPayAmount(String(remaining));
                             setPayBy(s.soldBy);
                           }}
-                          className="inline-flex items-center gap-1 rounded border border-amber-300 bg-amber-50 px-2 py-1 text-[11px] font-semibold text-amber-800 hover:bg-amber-100"
+                          className="inline-flex items-center gap-1 rounded border border-amber-300 bg-amber-50 px-2 py-1 text-[11px] font-semibold text-[#B45309] hover:bg-amber-100"
                         >
                           <Banknote className="w-3 h-3" /> Collect
                         </button>
                       )}
                       <button
                         onClick={() => setEditingSale(s)}
-                        className="inline-flex items-center gap-1 rounded border border-slate-200 px-2 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-100"
+                        className="inline-flex items-center gap-1 rounded border border-[#D8D2C7] px-2 py-1 text-[11px] font-semibold text-[#3F3D38] hover:bg-[#FAF8F4]"
                       >
                         <Pencil className="w-3 h-3" /> Edit
                       </button>
                       <button
                         onClick={() => setDeletingSale(s)}
-                        className="inline-flex items-center gap-1 rounded border border-red-200 px-2 py-1 text-[11px] font-semibold text-red-700 hover:bg-red-50"
+                        className="inline-flex items-center gap-1 rounded border border-red-200 px-2 py-1 text-[11px] font-semibold text-[#B91C1C] hover:bg-red-50"
                       >
                         <Trash2 className="w-3 h-3" /> Delete
                       </button>
@@ -206,36 +206,36 @@ export function SalesLedgerView({
 
       {/* Collect Follow-up Payment Modal */}
       {payingSale && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <form onSubmit={submitFollowUp} className="w-full max-w-sm space-y-4 rounded-xl bg-white p-6 border border-slate-200 shadow-xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4">
+          <form onSubmit={submitFollowUp} className="w-full max-w-sm space-y-4 rounded-xl bg-white p-6 border border-[#E4DFD5] shadow-xl">
             <div>
-              <h4 className="text-base font-bold text-slate-900">Collect Pending Payment</h4>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <h4 className="font-display text-lg font-bold text-[#161922]">Collect Pending Payment</h4>
+              <p className="text-xs text-[#6E6A61] mt-0.5">
                 {itemMap.get(payingSale.itemId)?.modelName} · Remaining:{" "}
-                <strong className="font-mono text-red-700">
+                <strong className="font-mono text-[#B91C1C]">
                   Rs {(payingSale.agreedPrice - payingSale.totalPaid).toLocaleString()}
                 </strong>
               </p>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Amount Received (PKR)</label>
+              <label className="block text-xs font-semibold text-[#3F3D38] mb-1">Amount Received (PKR)</label>
               <input
                 type="number"
                 min={1}
                 max={payingSale.agreedPrice - payingSale.totalPaid}
                 value={payAmount}
                 onChange={(e) => setPayAmount(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono tabular-nums"
+                className="w-full rounded-lg border border-[#D8D2C7] px-3 py-2 text-sm font-mono tabular-nums focus:border-[#0B1120] focus:outline-none"
                 required
                 autoFocus
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Received By</label>
+              <label className="block text-xs font-semibold text-[#3F3D38] mb-1">Received By</label>
               <select
                 value={payBy}
                 onChange={(e) => setPayBy(e.target.value as Partner)}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-[#D8D2C7] px-3 py-2 text-sm focus:border-[#0B1120] focus:outline-none"
               >
                 <option value="BILAL">BILAL</option>
                 <option value="USAMA">USAMA</option>
@@ -243,26 +243,26 @@ export function SalesLedgerView({
               </select>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Note (optional)</label>
+              <label className="block text-xs font-semibold text-[#3F3D38] mb-1">Note (optional)</label>
               <input
                 type="text"
                 value={payNote}
                 onChange={(e) => setPayNote(e.target.value)}
                 placeholder="e.g. Cash / Easypaisa"
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-[#D8D2C7] px-3 py-2 text-sm focus:border-[#0B1120] focus:outline-none"
               />
             </div>
-            <div className="flex justify-end gap-2 pt-2 border-t border-slate-100">
+            <div className="flex justify-end gap-2 pt-2 border-t border-[#EFEBE3]">
               <button
                 type="button"
                 onClick={() => setPayingSale(null)}
-                className="rounded-lg border border-slate-300 px-3.5 py-2 text-xs font-semibold text-slate-700"
+                className="rounded-lg border border-[#D8D2C7] px-3.5 py-2 text-xs font-semibold text-[#3F3D38]"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white"
+                className="rounded-lg bg-[#0B1120] px-4 py-2 text-xs font-semibold text-[#F5E7C4]"
               >
                 Record Payment
               </button>
@@ -284,17 +284,17 @@ export function SalesLedgerView({
 
       {/* Delete Sale Confirmation Modal */}
       {deletingSale && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <div className="w-full max-w-sm rounded-xl bg-white p-6 border border-slate-200 shadow-xl space-y-4">
-            <h4 className="text-base font-bold text-red-700">Delete Sale &amp; Restore Stock?</h4>
-            <p className="text-xs text-slate-600 leading-relaxed">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4">
+          <div className="w-full max-w-sm rounded-xl bg-white p-6 border border-[#E4DFD5] shadow-xl space-y-4">
+            <h4 className="font-display text-lg font-bold text-[#B91C1C]">Delete Sale &amp; Restore Stock?</h4>
+            <p className="text-xs text-[#57534E] leading-relaxed">
               Deleting the sale for <strong>{itemMap.get(deletingSale.itemId)?.modelName}</strong>{" "}
               (Rs {deletingSale.agreedPrice.toLocaleString()}) will remove the sale record and put the phone back into <strong>AVAILABLE</strong> stock.
             </p>
-            <div className="flex justify-end gap-2 pt-2 border-t border-slate-100">
+            <div className="flex justify-end gap-2 pt-2 border-t border-[#EFEBE3]">
               <button
                 onClick={() => setDeletingSale(null)}
-                className="rounded-lg border border-slate-300 px-3.5 py-2 text-xs font-semibold text-slate-700"
+                className="rounded-lg border border-[#D8D2C7] px-3.5 py-2 text-xs font-semibold text-[#3F3D38]"
               >
                 Cancel
               </button>
@@ -303,7 +303,7 @@ export function SalesLedgerView({
                   await onDeleteSale(deletingSale.id);
                   setDeletingSale(null);
                 }}
-                className="rounded-lg bg-red-700 px-4 py-2 text-xs font-semibold text-white hover:bg-red-800"
+                className="rounded-lg bg-[#B91C1C] px-4 py-2 text-xs font-semibold text-white hover:bg-red-800"
               >
                 Delete &amp; Restore
               </button>
