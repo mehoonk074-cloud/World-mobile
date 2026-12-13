@@ -3,6 +3,7 @@ import path from "node:path";
 import { describe, it, expect } from "vitest";
 import {
   calculateBatchSummary,
+  calculateBusinessPLTrajectory,
   calculatePartnerPerformance,
   calculateExpenseSummary,
   calculateDayEndSummary,
@@ -131,5 +132,18 @@ describe("Financial P/L & Business Engine", () => {
 
     const unidentified = parsed.items.find((i) => i.hasMissingModel)!;
     expect(unidentified.buyingPrice).toBe(17000);
+  });
+
+  it("tracks Business P/L trajectory accurately from 1 sale through multiple sales", () => {
+    const points = calculateBusinessPLTrajectory("b1", sampleItems, sampleSales);
+    // Start + 2 sales = 3 points
+    expect(points).toHaveLength(3);
+    expect(points[0].cashFlowPL).toBe(-90000); // Total batch buy = 90000
+    expect(points[1].cumulativeSold).toBe(15000);
+    expect(points[1].cumulativeRealizedProfit).toBe(5000);
+    expect(points[1].cashFlowPL).toBe(-75000);
+    expect(points[2].cumulativeSold).toBe(95000);
+    expect(points[2].cumulativeRealizedProfit).toBe(16000);
+    expect(points[2].cashFlowPL).toBe(5000);
   });
 });

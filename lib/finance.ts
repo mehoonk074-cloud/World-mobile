@@ -134,6 +134,20 @@ export interface DayEndSummary {
   }>;
 }
 
+export interface BusinessPLPoint {
+  step: string;
+  modelName: string;
+  soldBy: Partner;
+  salePrice: number;
+  buyCost: number;
+  itemProfit: number;
+  cumulativeSold: number;
+  cumulativeSoldCost: number;
+  cumulativeRealizedProfit: number;
+  cashFlowPL: number;
+  marginPercent: number;
+}
+
 export function calculateBatchSummary(
   batchId: string,
   status: BatchStatus,
@@ -328,6 +342,72 @@ export function calculateDayEndSummary(
     netDrawerCashToday: cashCollectedToday.minus(expensesToday).toNumber(),
     byPartner,
   };
+}
+
+export function calculateBusinessPLTrajectory(
+  batchId: string,
+  items: InventoryItemRecord[],
+  sales: SaleRecord[]
+): BusinessPLPoint[] {
+  const batchItems = items.filter((i) => i.batchId === batchId);
+  const itemMap = new Map(batchItems.map((i) => [i.id, i]));
+  const totalBatchPurchase = batchItems.reduce(
+    (acc, i) => acc.plus(i.buyingPrice || 0),
+    new Decimal(0)
+  );
+
+  const batchSales = sales
+    .filter((s) => s.batchId === batchId)
+    .slice()
+    .sort((a, b) => new Date(a.soldAt).getTime() - new Date(b.soldAt).getTime());
+
+  let cumSold = new Decimal(0);
+  let cumCost = new Decimal(0);
+
+  const points: BusinessPLPoint[] = [
+    {
+      step: "Start",
+      modelName: "Batch Purchased",
+      soldBy: "BILAL",
+      salePrice: 0,
+      buyCost: 0,
+      itemProfit: 0,
+      cumulativeSold: 0,
+      cumulativeSoldCost: 0,
+      cumulativeRealizedProfit: 0,
+      cashFlowPL: totalBatchPurchase.neg().toNumber(),
+      marginPercent: 0,
+    },
+  ];
+
+  batchSales.forEach((sale, idx) => {
+    const item = itemMap.get(sale.itemId);
+    const buy = new Decimal(item?.buyingPrice ?? 0);
+    const sold = new Decimal(sale.agreedPrice);
+
+    cumSold = cumSold.plus(sold);
+    cumCost = cumCost.plus(buy);
+
+    const realized = cumSold.minus(cumCost);
+    const cashFlow = cumSold.minus(totalBatchPurchase);
+    const margin = cumCost.gt(0) ? realized.div(cumCost).times(100) : new Decimal(0);
+
+    points.push({
+      step: `#${idx + 1}`,
+      modelName: item?.modelName ?? "Phone",
+      soldBy: sale.soldBy,
+      salePrice: sold.toNumber(),
+      buyCost: buy.toNumber(),
+      itemProfit: sold.minus(buy).toNumber(),
+      cumulativeSold: cumSold.toNumber(),
+      cumulativeSoldCost: cumCost.toNumber(),
+      cumulativeRealizedProfit: realized.toNumber(),
+      cashFlowPL: cashFlow.toNumber(),
+      marginPercent: Number(margin.toFixed(2)),
+    });
+  });
+
+  return points;
 }
 
 export function searchAvailableUnits(

@@ -12,6 +12,7 @@ import {
   LineChart,
   Line,
   CartesianGrid,
+  ReferenceLine,
 } from "recharts";
 import {
   LayoutDashboard,
@@ -30,6 +31,7 @@ import {
   AuditLogRecord,
   BatchRecord,
   calculateBatchSummary,
+  calculateBusinessPLTrajectory,
   calculatePartnerPerformance,
   ExpenseCategory,
   ExpenseRecord,
@@ -183,6 +185,18 @@ export function WorkspaceShell({ initialTab = "overview" }: Props) {
     ? calculateBatchSummary(ongoingBatch.id, ongoingBatch.status, items, sales)
     : null;
   const partnerPerf = calculatePartnerPerformance(ongoingItems, ongoingSales);
+  const plTrajectory = ongoingBatch
+    ? calculateBusinessPLTrajectory(ongoingBatch.id, items, sales)
+    : [];
+  const businessOverviewBars = summary
+    ? [
+        { metric: "Total Stock Cost", amount: summary.totalPurchased },
+        { metric: "Total Sold Yet", amount: summary.totalSoldAgreed },
+        { metric: "Realized Profit", amount: summary.realizedProfit },
+        { metric: "Unsold Stock", amount: summary.unsoldStockValue },
+        { metric: "Cash-Flow P/L", amount: summary.cashFlowProfitLoss },
+      ]
+    : [];
 
   const navItems: Array<{
     id: WorkspaceTab;
@@ -541,31 +555,31 @@ export function WorkspaceShell({ initialTab = "overview" }: Props) {
                   {summary && (
                     <section className="grid grid-cols-2 lg:grid-cols-5 gap-4">
                       <KpiCard
-                        label="Total Purchased"
+                        label="Total Stock Price"
                         value={`Rs ${summary.totalPurchased.toLocaleString()}`}
-                        sub={`${summary.totalUnits} total phones`}
+                        sub={`${summary.totalUnits} total units`}
                       />
                       <KpiCard
-                        label="Total Sold Yet"
+                        label="Total Sale (Sold Yet)"
                         value={`Rs ${summary.totalSoldAgreed.toLocaleString()}`}
-                        sub={`${summary.soldUnits} sold / locked`}
+                        sub={`${summary.soldUnits} sold · Cash: Rs ${summary.totalCashReceived.toLocaleString()}`}
                       />
                       <KpiCard
-                        label="Cash-Flow P/L (1-B)"
+                        label="Realized Profit / Loss"
+                        value={`${summary.realizedProfit >= 0 ? "+" : ""}Rs ${summary.realizedProfit.toLocaleString()}`}
+                        sub={`Ongoing Margin: ${summary.profitLossPercent}%`}
+                        tone={summary.realizedProfit >= 0 ? "green" : "red"}
+                      />
+                      <KpiCard
+                        label="Batch Cash-Flow P/L"
                         value={`${summary.cashFlowProfitLoss >= 0 ? "+" : ""}Rs ${summary.cashFlowProfitLoss.toLocaleString()}`}
                         sub="Sold − Full Batch Cost"
                         tone={summary.cashFlowProfitLoss >= 0 ? "green" : "red"}
                       />
                       <KpiCard
-                        label="Ongoing Margin (2-A)"
-                        value={`${summary.profitLossPercent}%`}
-                        sub={`Realized: Rs ${summary.realizedProfit.toLocaleString()}`}
-                        tone="green"
-                      />
-                      <KpiCard
-                        label="Unsold / Pending Due"
-                        value={`${summary.unsoldUnits} Unsold`}
-                        sub={`Pending: Rs ${summary.totalPendingReceivable.toLocaleString()}`}
+                        label="Unsold Stock / Pending"
+                        value={`Rs ${summary.unsoldStockValue.toLocaleString()}`}
+                        sub={`${summary.unsoldUnits} unsold · Due: Rs ${summary.totalPendingReceivable.toLocaleString()}`}
                         tone={summary.totalPendingReceivable > 0 ? "amber" : undefined}
                       />
                     </section>
@@ -604,7 +618,73 @@ export function WorkspaceShell({ initialTab = "overview" }: Props) {
                     onDeleteItem={handleDeleteItem}
                   />
 
-                  {/* Performance Graphs */}
+                  {/* Business Profit/Loss & Performance Graphs */}
+                  <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div className="rounded-xl border border-slate-200 bg-white p-5">
+                      <h3 className="text-sm font-bold text-slate-900 mb-1">
+                        Business Profit / Loss Recovery Curve (Per-Sale)
+                      </h3>
+                      <p className="text-xs text-slate-500 mb-4">
+                        Updates automatically on every single sale (1st sale through full batch) showing Realized Profit vs. Cash-Flow Break-Even.
+                      </p>
+                      <div className="h-64">
+                        <ResponsiveContainer width="100%" height="100%">
+                          <LineChart data={plTrajectory}>
+                            <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                            <XAxis dataKey="step" tick={{ fontSize: 11 }} />
+                            <YAxis tick={{ fontSize: 11 }} />
+                            <Tooltip />
+                            <Legend />
+                            <ReferenceLine y={0} stroke="#64748b" strokeDasharray="4 4" />
+                            <Line
+                              type="monotone"
+                              dataKey="cumulativeRealizedProfit"
+                              name="Realized Profit (PKR)"
+                              stroke="#16a34a"
+                              strokeWidth={2.5}
+                            />
+                            <Line
+                              type="monotone"
+                              dataKey="cashFlowPL"
+                              name="Batch Cash-Flow P/L"
+                              stroke="#dc2626"
+                              strokeWidth={2}
+                            />
+                            <Line
+                              type="monotone"
+                              dataKey="cumulativeSold"
+                              name="Cumulative Sales"
+                              stroke="#0f172a"
+                              strokeWidth={2}
+                            />
+                          </LineChart>
+                        </ResponsiveContainer>
+                      </div>
+                    </div>
+
+                    <div className="rounded-xl border border-slate-200 bg-white p-5">
+                      <h3 className="text-sm font-bold text-slate-900 mb-1">
+                        Business Performance: Stock Cost vs. Total Sale vs. Profit
+                      </h3>
+                      <p className="text-xs text-slate-500 mb-4">
+                        Instant comparison of total batch purchase cost, total sold yet, realized profit, and unsold inventory value.
+                      </p>
+                      <div className="h-64">
+                        <ResponsiveContainer width="100%" height="100%">
+                          <BarChart data={businessOverviewBars}>
+                            <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                            <XAxis dataKey="metric" tick={{ fontSize: 11 }} />
+                            <YAxis tick={{ fontSize: 11 }} />
+                            <Tooltip />
+                            <ReferenceLine y={0} stroke="#64748b" />
+                            <Bar dataKey="amount" name="Amount (PKR)" fill="#0f172a" radius={[4, 4, 0, 0]} />
+                          </BarChart>
+                        </ResponsiveContainer>
+                      </div>
+                    </div>
+                  </section>
+
+                  {/* Partner Performance Graphs */}
                   <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     <div className="rounded-xl border border-slate-200 bg-white p-5">
                       <h3 className="text-sm font-bold text-slate-900 mb-1">
