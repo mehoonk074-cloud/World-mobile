@@ -1,0 +1,6 @@
+{
+  "name": "Mobile Stock & Profit Loss ERP",
+  "description": "Multi-partner mobile business inventory, sales, and precise financial P/L dashboard with Supabase persistence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
